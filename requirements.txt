@@ -3,6 +3,7 @@ numpy
 seaborn
 catboost
 xgboost
+dill
 matplotlib
 scikit-learn
 # -e .
