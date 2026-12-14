@@ -6,15 +6,15 @@ An end-to-end machine learning project that predicts a student's **maths score**
 
 The model takes seven inputs and returns a predicted maths score out of 100:
 
-| Input | Type |
-|---|---|
-| Gender | Categorical |
-| Race or ethnicity (group A to E) | Categorical |
-| Parental level of education | Categorical |
-| Lunch type (standard or free/reduced) | Categorical |
-| Test preparation course (none or completed) | Categorical |
-| Reading score | Numeric (0 to 100) |
-| Writing score | Numeric (0 to 100) |
+| Input                                       | Type               |
+| ------------------------------------------- | ------------------ |
+| Gender                                      | Categorical        |
+| Race or ethnicity (group A to E)            | Categorical        |
+| Parental level of education                 | Categorical        |
+| Lunch type (standard or free/reduced)       | Categorical        |
+| Test preparation course (none or completed) | Categorical        |
+| Reading score                               | Numeric (0 to 100) |
+| Writing score                               | Numeric (0 to 100) |
 
 The best model reached an R² of about **0.88** on the test set.
 
@@ -67,12 +67,14 @@ Cloud_deployment/
 ## Getting started
 
 **1. Clone the repository**
+
 ```bash
-git clone https://github.com/BedantaMaharana/Cloud_deoployment.git
+git clone https://github.com/BedantaMaharana/student-performance-predictor.git
 cd Cloud_deoployment
 ```
 
 **2. Create an environment and install dependencies**
+
 ```bash
 python -m venv venv
 venv\Scripts\activate        # Windows
@@ -81,15 +83,18 @@ pip install -r requirements.txt
 ```
 
 **3. Train the model** (creates the files in `artifacts/`)
+
 ```bash
 python src/components/data_ingestion.py
 ```
 
 **4. Run the app**
+
 ```bash
 python app.py
 ```
-Open `http://127.0.0.1:5000/predictdata`, fill in the form and click **Predict maths score**.
+
+Open `http://127.0.0.1:5500/predictdata`, fill in the form and click **Predict maths score**.
 
 ## Deployment status and learnings
 
