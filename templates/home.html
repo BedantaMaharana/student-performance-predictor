@@ -1,80 +1,255 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Student Exam Performance Predictor</title>
-  </head>
-  <body>
-    <h1>Student Exam Performance Indicator</h1>
-    <h1>Student Exam Performance Prediction</h1>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Exam Performance Predictor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef2f7; --sheet:#ffffff; --ink:#17233b; --muted:#56637a;
+  --cobalt:#2547f5; --marker:#ffd84d; --rule:#c9d3e3;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font:400 1rem/1.55 var(--body);
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(rgba(37,71,245,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(37,71,245,.07) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+header{padding:22px 0; display:flex; justify-content:space-between; align-items:center; gap:16px}
+.brand{font:800 1.15rem/1 var(--display); letter-spacing:-.01em}
+.brand i{display:inline-block; width:.8em; height:.8em; background:var(--marker); border:2px solid var(--ink); border-radius:50%; margin-right:.45em; vertical-align:-.05em}
+header a{color:var(--ink); font-weight:500; font-size:.95rem; text-underline-offset:4px}
 
-    <form action="{{ url_for('predict_datapoint') }}" method="post">
-      <label>Gender</label>
-      <select name="gender" required>
-        <option value="" disabled selected>Select your Gender</option>
-        <option value="male">Male</option>
-        <option value="female">Female</option></select
-      ><br />
+.intro{padding:28px 0 36px; max-width:760px}
+h1{font:800 clamp(2.2rem,5.6vw,3.9rem)/1.02 var(--display); letter-spacing:-.025em; margin:0 0 16px}
+.intro p{font-size:1.1rem; color:var(--muted); max-width:56ch; margin:0}
 
-      <label>Race or Ethnicity</label>
-      <select name="ethnicity" required>
-        <option value="" disabled selected>Select Ethnicity</option>
-        <option value="group A">Group A</option>
-        <option value="group B">Group B</option>
-        <option value="group C">Group C</option>
-        <option value="group D">Group D</option>
-        <option value="group E">Group E</option></select
-      ><br />
+.layout{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:32px; align-items:start; padding-bottom:64px}
 
-      <label>Parental Level of Education</label>
-      <select name="parental_level_of_education" required>
-        <option value="" disabled selected>Select Parent Education</option>
-        <option value="associate's degree">Associate's degree</option>
-        <option value="bachelor's degree">Bachelor's degree</option>
-        <option value="high school">High school</option>
-        <option value="master's degree">Master's degree</option>
-        <option value="some college">Some college</option>
-        <option value="some high school">Some high school</option></select
-      ><br />
+form{background:var(--sheet); border:1.5px solid var(--ink); border-radius:14px; padding:8px 28px 28px}
+fieldset{border:0; margin:0; padding:24px 0; border-bottom:1.5px dashed var(--rule); min-width:0}
+fieldset:last-of-type{border-bottom:0}
+legend{font:700 1.25rem/1.2 var(--display); padding:0; margin-bottom:14px; float:left; width:100%}
+legend + *{clear:both}
+.field{margin-bottom:18px}
+.field:last-child{margin-bottom:0}
+.label{display:block; font-weight:600; font-size:.95rem; margin-bottom:8px}
+.hint{font-weight:400; color:var(--muted)}
 
-      <label>Lunch Type</label>
-      <select name="lunch" required>
-        <option value="" disabled selected>Select Lunch Type</option>
-        <option value="free/reduced">Free/reduced</option>
-        <option value="standard">Standard</option></select
-      ><br />
+.opts{display:flex; flex-wrap:wrap; gap:8px}
+.opt{position:relative}
+.opt input{position:absolute; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:pointer}
+.opt span{display:block; padding:9px 16px; border:1.5px solid var(--rule); border-radius:999px; background:var(--sheet); font-weight:500; transition:background .15s,border-color .15s,color .15s}
+.opt:hover span{border-color:var(--ink)}
+.opt input:checked + span{background:var(--ink); border-color:var(--ink); color:#fff}
+.opt input:focus-visible + span{outline:3px solid var(--cobalt); outline-offset:2px}
 
-      <label>Test preparation Course</label>
-      <select name="test_preparation_course" required>
-        <option value="" disabled selected>Select Test_course</option>
-        <option value="none">None</option>
-        <option value="completed">Completed</option></select
-      ><br />
+select{width:100%; padding:11px 14px; font:500 1rem var(--body); color:var(--ink); border:1.5px solid var(--rule); border-radius:10px; background:var(--sheet); appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2317233b' stroke-width='2'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 14px center}
+select:hover{border-color:var(--ink)}
+select:focus-visible,.num:focus-visible,button:focus-visible,header a:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--cobalt); outline-offset:2px}
 
-      <label>Writing Score out of 100</label>
-      <input
-        type="number"
-        name="writing_score"
-        placeholder="Enter your Writing score"
-        min="0"
-        max="100"
-        required
-      /><br />
+.score-row{display:grid; grid-template-columns:1fr 84px; gap:16px; align-items:center}
+.num{width:100%; padding:10px 12px; font:700 1.15rem var(--display); text-align:center; color:var(--ink); border:1.5px solid var(--rule); border-radius:10px; background:var(--sheet)}
+.num:hover{border-color:var(--ink)}
+input[type=range]{width:100%; height:28px; margin:0; background:transparent; appearance:none; cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px; border-radius:3px; background:linear-gradient(90deg,var(--cobalt) var(--fill,50%),var(--rule) var(--fill,50%))}
+input[type=range]::-moz-range-track{height:6px; border-radius:3px; background:var(--rule)}
+input[type=range]::-moz-range-progress{height:6px; border-radius:3px; background:var(--cobalt)}
+input[type=range]::-webkit-slider-thumb{appearance:none; width:22px; height:22px; margin-top:-8px; border-radius:50%; background:var(--marker); border:2.5px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:18px; height:18px; border-radius:50%; background:var(--marker); border:2.5px solid var(--ink)}
 
-      <label>Reading Score out of 100</label>
-      <input
-        type="number"
-        name="reading_score"
-        placeholder="Enter your Reading score"
-        min="0"
-        max="100"
-        required
-      /><br />
+button{width:100%; margin-top:8px; padding:16px 20px; font:700 1.1rem var(--display); color:#fff; background:var(--cobalt); border:1.5px solid var(--ink); border-radius:12px; cursor:pointer; box-shadow:0 4px 0 var(--ink); transition:transform .1s,box-shadow .1s}
+button:hover{background:#1c3be0}
+button:active{transform:translateY(4px); box-shadow:0 0 0 var(--ink)}
 
-      <input type="submit" value="Predict your Maths Score" />
+.slip{position:sticky; top:24px; background:var(--sheet); border:1.5px solid var(--ink); border-radius:14px; box-shadow:7px 7px 0 var(--ink); overflow:hidden}
+.slip-top{padding:26px 28px 24px}
+.slip h2{font:700 1.05rem/1.2 var(--display); margin:0 0 6px; color:var(--muted)}
+.big{font:800 clamp(4.5rem,9vw,6.5rem)/1 var(--display); letter-spacing:-.04em; margin:6px 0 4px; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+.big b{font-weight:800; background:linear-gradient(transparent 52%,var(--marker) 52%,var(--marker) 92%,transparent 92%); padding:0 6px; margin-left:-6px}
+.big small{font:500 1rem var(--body); letter-spacing:0; color:var(--muted)}
+.verdict{font-weight:600; margin:0 0 20px}
+.gauge{position:relative; height:12px; border:1.5px solid var(--ink); border-radius:8px; background:var(--paper)}
+.gauge span{position:absolute; inset:0 auto 0 0; width:0; background:var(--cobalt); border-radius:6px 0 0 6px; transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.scale{display:flex; justify-content:space-between; font-size:.8rem; color:var(--muted); margin-top:6px}
+.slip-bottom{border-top:1.5px dashed var(--ink); padding:16px 28px; font-size:.9rem; color:var(--muted); background:var(--paper)}
+.empty .big{color:var(--rule)}
+.empty p{margin:0; color:var(--muted)}
+
+footer{border-top:1.5px solid var(--ink); padding:22px 0 40px; font-size:.9rem; color:var(--muted)}
+footer p{margin:0; max-width:70ch}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .slip{position:static; order:-1}
+  form{padding:4px 20px 22px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+{% set edu = ["associate's degree","bachelor's degree","high school","master's degree","some college","some high school"] %}
+{% macro opt(name, value, label) -%}
+<label class="opt"><input type="radio" name="{{ name }}" value="{{ value }}" {{ 'checked' if request.form.get(name) == value }} required><span>{{ label }}</span></label>
+{%- endmacro %}
+
+<div class="wrap">
+  <header>
+    <div class="brand"><i></i>Score Predictor</div>
+    <a href="{{ url_for('index') }}">Back to home</a>
+  </header>
+
+  <section class="intro">
+    <h1>Predict a student’s maths score</h1>
+    <p>Describe the student and enter their reading and writing marks. A trained regression model estimates the maths score from those details.</p>
+  </section>
+
+  <main class="layout">
+    <form action="{{ url_for('predict_datapoint') }}#result" method="post">
+      <fieldset>
+        <legend>About the student</legend>
+        <div class="field">
+          <span class="label">Gender</span>
+          <div class="opts">
+            {{ opt('gender','female','Female') }}
+            {{ opt('gender','male','Male') }}
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">Race or ethnicity</span>
+          <div class="opts">
+            {% for g in ['A','B','C','D','E'] %}{{ opt('ethnicity','group ' ~ g,'Group ' ~ g) }}{% endfor %}
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="edu">Parental level of education</label>
+          <select id="edu" name="parental_level_of_education" required>
+            <option value="" disabled {{ 'selected' if not request.form.get('parental_level_of_education') }}>Choose one</option>
+            {% for e in edu %}<option value="{{ e }}" {{ 'selected' if request.form.get('parental_level_of_education') == e }}>{{ e|capitalize }}</option>{% endfor %}
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>School life</legend>
+        <div class="field">
+          <span class="label">Lunch type</span>
+          <div class="opts">
+            {{ opt('lunch','standard','Standard') }}
+            {{ opt('lunch','free/reduced','Free or reduced') }}
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">Test preparation course</span>
+          <div class="opts">
+            {{ opt('test_preparation_course','none','Not taken') }}
+            {{ opt('test_preparation_course','completed','Completed') }}
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Marks so far</legend>
+        <div class="field">
+          <label class="label" for="reading_score">Reading score <span class="hint">out of 100</span></label>
+          <div class="score-row">
+            <input type="range" min="0" max="100" value="{{ request.form.get('reading_score') or 65 }}" data-sync="reading_score" aria-label="Reading score slider">
+            <input class="num" id="reading_score" name="reading_score" type="number" min="0" max="100" step="any" value="{{ request.form.get('reading_score') or 65 }}" required>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="writing_score">Writing score <span class="hint">out of 100</span></label>
+          <div class="score-row">
+            <input type="range" min="0" max="100" value="{{ request.form.get('writing_score') or 65 }}" data-sync="writing_score" aria-label="Writing score slider">
+            <input class="num" id="writing_score" name="writing_score" type="number" min="0" max="100" step="any" value="{{ request.form.get('writing_score') or 65 }}" required>
+          </div>
+        </div>
+        <button type="submit">Predict maths score</button>
+      </fieldset>
     </form>
 
-    <h2>THE prediction is {{results}}</h2>
-  </body>
+    <aside class="slip" id="result" aria-live="polite">
+      {% if results is defined and results is not none %}
+        {% set s = results|float %}
+        {% set pct = [[s, 0]|max, 100]|min %}
+        <div class="slip-top">
+          <h2>Predicted maths score</h2>
+          <div class="big"><b data-score="{{ '%.1f'|format(s) }}">{{ '%.1f'|format(s) }}</b><small>out of 100</small></div>
+          <p class="verdict">
+            {% if s >= 80 %}Strong result expected
+            {% elif s >= 60 %}Solid result expected
+            {% elif s >= 40 %}Likely to need some support
+            {% else %}Likely to need extra support{% endif %}
+          </p>
+          <div class="gauge"><span data-fill="{{ pct }}"></span></div>
+          <div class="scale"><span>0</span><span>50</span><span>100</span></div>
+        </div>
+        <div class="slip-bottom">This is an estimate from past student data, not a final grade.</div>
+      {% else %}
+        <div class="slip-top empty">
+          <h2>Predicted maths score</h2>
+          <div class="big">--</div>
+          <p>Fill in the form and choose Predict maths score. The result appears here.</p>
+        </div>
+        <div class="slip-bottom">Nothing is saved when you submit.</div>
+      {% endif %}
+    </aside>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Predictions come from a machine-learning model and are estimates only. They shouldn’t be used to judge or grade a student.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  function fill(r){ r.style.setProperty('--fill', r.value + '%'); }
+  document.querySelectorAll('input[type=range][data-sync]').forEach(function(r){
+    var n = document.getElementById(r.dataset.sync);
+    fill(r);
+    r.addEventListener('input', function(){ n.value = r.value; fill(r); });
+    n.addEventListener('input', function(){
+      var v = Math.min(100, Math.max(0, parseFloat(n.value) || 0));
+      r.value = v; fill(r);
+    });
+  });
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar = document.querySelector('[data-fill]');
+  if (bar){
+    var target = bar.dataset.fill + '%';
+    if (reduce){ bar.style.width = target; }
+    else { requestAnimationFrame(function(){ requestAnimationFrame(function(){ bar.style.width = target; }); }); }
+  }
+  var num = document.querySelector('[data-score]');
+  if (num && !reduce){
+    var end = parseFloat(num.dataset.score), t0 = null;
+    function tick(t){
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - p, 3);
+      num.textContent = (end * e).toFixed(1);
+      if (p < 1) requestAnimationFrame(tick); else num.textContent = end.toFixed(1);
+    }
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
 </html>
